@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { Check, ArrowRight } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { plans, planOrder, type PlanId } from '@/lib/plans';
@@ -10,13 +11,33 @@ export function PlanWelcome({ open, onClose, onChoose, signedIn = false }: {
   onChoose?: (plan: PlanId) => void;
   signedIn?: boolean;
 }) {
+  const [selected, setSelected] = useState<PlanId>('team');
   return <Dialog open={open} onOpenChange={value => { if (!value) onClose(); }}>
-    <DialogContent className="plan-welcome" showCloseButton={false}>
+    <DialogContent className="plan-welcome" showCloseButton>
       <DialogHeader>
-        <span className="auth-kicker">MÉTODO AEED · SEU PRÓXIMO PASSO</span>
-        <DialogTitle>Atendimento com direção.<br/>Escolha seu plano.</DialogTitle>
-        <DialogDescription>Uma conta para cada pessoa. Acesse pelo celular ou computador, com o método sempre por perto.</DialogDescription>
+        <DialogTitle>Escolha seu plano.</DialogTitle>
+        <DialogDescription>Uma conta por pessoa. Sem taxa de implantação.</DialogDescription>
       </DialogHeader>
+      {!signedIn && onChoose && (
+        <fieldset className="compact-plans">
+          <legend className="sr-only">Planos mensais</legend>
+          {planOrder.map(id => {
+            const option = plans[id];
+            return (
+              <label key={id}>
+                <input type="radio" name="welcome-plan" checked={selected === id}
+                  onChange={() => setSelected(id)} />
+                <span>{option.name}<small>{option.maxUsers === 1 ? '1 usuário' : `Até ${option.maxUsers} usuários`}</small></span>
+                <span>{(option.priceCents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}/mês</span>
+              </label>
+            );
+          })}
+          <p>Acesso de demonstração, sem cobrança.</p>
+          <button type="button" className="primary wide" onClick={() => onChoose(selected)}>
+            Escolher plano <ArrowRight size={16}/>
+          </button>
+        </fieldset>
+      )}
       <div className="welcome-plan-grid">
         {planOrder.map(id => {
           const option = plans[id];
@@ -25,7 +46,7 @@ export function PlanWelcome({ open, onClose, onChoose, signedIn = false }: {
             <h2>{option.name}</h2>
             <p>{option.description}</p>
             <div className="welcome-price">{(option.priceCents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}<small>/mês</small></div>
-            <span className="welcome-seats">{option.maxUsers === 1 ? '1 usuário' : `Até ${option.maxUsers} usuários`} · Sem implantação</span>
+            <span className="welcome-seats">{option.maxUsers === 1 ? '1 usuário' : `Até ${option.maxUsers} usuários`}</span>
             <ul>{option.features.filter(feature => feature !== 'IA').map(feature => <li key={feature}><Check size={16}/>{feature}</li>)}</ul>
             <button className="primary wide" disabled={signedIn || !onChoose} onClick={() => onChoose?.(id)}>
               {signedIn ? 'Pagamento em preparação' : 'Escolher plano'}<ArrowRight size={16}/>

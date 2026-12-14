@@ -1,0 +1,89 @@
+.auth-shell,
+body:has(.auth-shell) [data-slot="dialog-overlay"]:has(+ .plan-welcome) {
+  background: #fae6d7 url('/aeed-fundo.webp') center / cover no-repeat;
+}
+.auth-shell::before, .auth-shell::after { content: none; }
+.auth-layout { max-width: 1160px; gap: 6vw; }
+.auth-story .auth-hero-logo { width: min(74%, 310px); margin: 0 0 32px; }
+.auth-story h2, .auth-story .auth-story-copy { text-align: left; text-wrap: balance; }
+.auth-story .auth-story-copy {
+  margin: 22px 0;
+  color: #432917;
+  font: 1.25rem/1.45 Arial, sans-serif;
+}
+.auth-shell .auth-card, [data-slot="dialog-content"].plan-welcome {
+  background: #fff6ec;
+  border: 1.5px solid white;
+  border-radius: 24px;
+  color: #382113;
+  box-shadow: 0 14px 42px #60320c16;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .auth-shell .auth-card, [data-slot="dialog-content"].plan-welcome {
+    background: rgb(255 249 241 / 66%);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+  }
+}
+.auth-card h1 { font-size: clamp(32px, 3.5vw, 48px); margin-bottom: 24px; }
+.auth-card .field input { background: #fffaf2e6; font-size: 16px; }
+.auth-card .primary, .plan-welcome .primary {
+  background: #883e10;
+  color: white;
+  border-radius: 8px;
+  min-height: 46px;
+  box-shadow: none;
+}
+.auth-card .primary:hover, .plan-welcome .primary:hover { background: #682e0b; }
+.auth-card .auth-switch, .plan-welcome .text-button,
+.plan-welcome .welcome-payment-note, .plan-welcome .welcome-plan p,
+.plan-welcome .welcome-seats, .plan-welcome [data-slot="dialog-description"] { color: #57341f; }
+.welcome-plan { background: transparent; border-color: #90532740; }
+.welcome-plan.featured { background: #ffd69e66; }
+.welcome-plan .welcome-plan-label { color: #693b14; font-size: 11px; }
+.welcome-plan .welcome-price { color: #482610; font-size: clamp(22px, 2.6vw, 30px); }
+.compact-plans { display: none; }
+.plan-welcome { overscroll-behavior: contain; }
+.plan-welcome [data-slot="dialog-title"] { padding-right: 30px; }
+@media (max-width: 900px) {
+  .auth-layout { gap: 14px; max-width: 500px; }
+  .auth-story .auth-hero-logo { width: min(72%, 260px); margin: auto; }
+  .auth-story h2, .auth-story .auth-story-copy { display: none; }
+  .auth-layout .auth-story { display: block; padding: 0; }
+  .plan-welcome .welcome-plan-grid { grid-template-columns: 1fr; }
+  .compact-plans { display: grid; gap: 12px; min-width: 0; }
+  .compact-plans ~ .welcome-plan-grid, .compact-plans ~ .welcome-payment-note { display: none; }
+  .compact-plans label {
+    display: grid;
+    grid-template-columns: 18px 1fr auto;
+    gap: 9px;
+    align-items: center;
+    padding: 10px 0 16px;
+    border-bottom: 1px solid #89562e55;
+    cursor: pointer;
+  }
+  .compact-plans input { width: 18px; height: 18px; accent-color: #883e10; }
+  .compact-plans small { display: block; }
+  .compact-plans span:first-of-type { font-weight: 600; }
+  .compact-plans span:last-child { white-space: nowrap; font-size: 13px; }
+  .plan-welcome .welcome-footer { gap: 12px; flex-wrap: wrap; }
+}
+@media (max-width: 390px) {
+  .compact-plans label { grid-template-columns: 18px 1fr; row-gap: 0; }
+  .compact-plans span:last-child { grid-column: 2; }
+  .plan-welcome { gap: 12px; }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .auth-shell .auth-card, [data-slot="dialog-content"].plan-welcome {
+    background: #fff6ec;
+    backdrop-filter: none;
+  }
+}
+.auth-story .auth-hero-logo {
+  mask-image: radial-gradient(ellipse 64% 59%, #000 64%, transparent 100%);
+}
+@media (max-width: 900px) {
+  .auth-shell, body:has(.auth-shell) [data-slot="dialog-overlay"]:has(+ .plan-welcome) {
+    background-position: 80% center;
+  }
+}
