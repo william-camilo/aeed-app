@@ -31,7 +31,7 @@ export const metadata = {
 
 export default function PlansPage() {
   return <main className="plans-presentation">
-    <header className="plans-header"><a href="/"><Image src="/aeed-logo.png" alt="AEED na prática" width={210} height={62} priority /></a><a className="plans-login" href="/">Acessar minha conta <ArrowRight size={16}/></a></header>
+    <header className="plans-header"><a href="/"><Image src="/aeed-marca.webp" alt="AEED na prática" width={210} height={87} priority /></a><a className="plans-login" href="/">Acessar minha conta <ArrowRight size={16}/></a></header>
     <section className="presentation-hero"><span className="presentation-kicker">MÉTODO AEED · NA PRÁTICA</span><h1>Oriente cada atendimento.<br/><em>Acompanhe a evolução da equipe.</em></h1><p>Orientação AEED no celular e uma área web para organizar o atendimento e desenvolver a equipe.</p><div className="presentation-device-labels"><span><Smartphone size={17}/> Aplicativo para celular</span><span><Monitor size={17}/> Aplicação web</span></div>
       <div className="mobile-preview-grid">{mobileScreens.map(({step,title,detail,icon:Icon,accent})=><article className="phone-preview" key={step}><div className="phone-preview-top"><span>9:41</span><span>●●●</span></div><div className="phone-preview-logo">AEED <small>NA PRÁTICA</small></div><div className="phone-step">{step}</div><h3>{title}</h3><p>{detail}</p><div className="phone-preview-action"><Icon size={16}/><span>{accent}</span><ArrowRight size={14}/></div><div className="phone-preview-bottom"><i/><i/><i/><i/></div></article>)}</div>
     </section>

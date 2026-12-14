@@ -79,11 +79,53 @@ body:has(.auth-shell) [data-slot="dialog-overlay"]:has(+ .plan-welcome) {
     backdrop-filter: none;
   }
 }
-.auth-story .auth-hero-logo {
-  mask-image: radial-gradient(ellipse 64% 59%, #000 64%, transparent 100%);
+
+.auth-story .auth-hero-logo, .brand .sidebar-logo, .plans-header img {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 2px 2px #6b37162b);
 }
-@media (max-width: 900px) {
-  .auth-shell, body:has(.auth-shell) [data-slot="dialog-overlay"]:has(+ .plan-welcome) {
-    background-position: 80% center;
+
+/* O vidro fica atrás do conteúdo, inclusive no menu móvel do Radix. */
+.method-card, .brand-sidebar [data-slot="sidebar-inner"],
+[data-sidebar="sidebar"][data-mobile="true"] {
+  isolation: isolate;
+  background: #fff3e7 url('/aeed-fundo.webp') 83% center / cover no-repeat;
+  border-color: #fffdf9;
+  color: #412814;
+  box-shadow: 0 6px 24px #63351412, inset 0 0 0 1px #fff9;
+}
+.method-card, .brand-sidebar [data-slot="sidebar-inner"] {
+  position: relative;
+}
+.method-card::before, .brand-sidebar [data-slot="sidebar-inner"]::before,
+[data-sidebar="sidebar"][data-mobile="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: #fff8eee6;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .method-card::before, .brand-sidebar [data-slot="sidebar-inner"]::before,
+  [data-sidebar="sidebar"][data-mobile="true"]::before {
+    background: linear-gradient(140deg, #ffffffa6, #fff7e97d);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
   }
+}
+.method-card h2, .method-card .method-stage b { color: #382313; }
+.method-card > p, .method-card .method-stage small, .method-card .method-quote,
+.method-card.training-method ol, .brand-sidebar .sidebar-note p {
+  color: #50331f;
+}
+.method-card .rail-eyebrow, .method-card svg { color: #733710; }
+.method-card .stage-letter { color: #fff9ef; background: #834314; }
+.method-card .method-quote { border-color: #8b5f394d; }
+.sidebar-note, .workspace-label { background: #fffaf2a8; border-color: #fffc; }
+.brand-sidebar .nav-btn, [data-mobile="true"] .nav-btn { color: #50331f; }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .method-card, .brand-sidebar [data-slot="sidebar-inner"],
+  [data-sidebar="sidebar"][data-mobile="true"] { background: #fff6ec; }
 }
